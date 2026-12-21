@@ -31,7 +31,7 @@ pre{background:#0A0C10;color:#A7F3D0;border-radius:12px;padding:12px;overflow:au
 </style></head><body>
 <header><a href="#" style="text-decoration:none;color:inherit" class="brand">HoTF <span>// FIT30</span></a><div style="display:flex;gap:8px"><div class="seg" id="unit"><button data-u="kg">kg</button><button data-u="lb">lb</button></div><button class="btn ghost" id="theme" aria-label="theme">◐</button></div></header>
 <main class="wrap" id="app"></main><div class="dock" id="dock" hidden></div><div class="toast" id="toast"></div>
-<script src="plan.js"><\/script>
+<script src="plan.js"></script>
 <script>
 const LS="hotf_fit30_v1",S=JSON.parse(localStorage.getItem(LS)||'{"unit":"kg","logs":{},"done":{}}');const save=()=>localStorage.setItem(LS,JSON.stringify(S));
 const $=s=>document.querySelector(s),fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
@@ -75,4 +75,4 @@ S.done[n]={payload};sess0=null;rest0=null;delete S.sess;save();$("#payload").inn
 function pl(o){const s=stats();return '<section class="card" id="sync"><span class="pill">Mock DB sync · ready for Supabase</span><div class="stats" style="margin:12px 0"><div class="stat"><b class="num">'+s.n+'</b><span class="mut">sessions</span></div><div class="stat"><b class="num">'+s.st+'</b><span class="mut">streak</span></div><div class="stat"><b class="num">'+s.vol.toLocaleString()+'</b><span class="mut">volume</span></div></div><pre id="json">'+JSON.stringify(o,null,2).replace(/</g,"&lt;")+'</pre><button class="btn" style="width:100%" onclick="navigator.clipboard.writeText(document.getElementById(\'json\').textContent).then(()=>toast(\'JSON copied\'))">Copy JSON</button></section>'}
 if(S.sess)sess0=S.sess.t;
 function route(){const m=location.hash.match(/day=(\d+)/);m?day(+m[1]):hub()}addEventListener("hashchange",route);route();
-<\/script></body></html>
+</script></body></html>
